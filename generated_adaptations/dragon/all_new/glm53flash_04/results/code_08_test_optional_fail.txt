@@ -1,0 +1,31 @@
+1
+...ssssssssssssssssssssssssssssssssssss....FF.FFFF.                      [100%]
+================================== FAILURES ===================================
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[initial_wheat=15] _
+At step 1, there was 15 wheat, which is enough to spawn a new villager and still keep a reserve of one meal for every villager. When there are fewer than 5 villagers, enough wheat and free farmers, two Farmers should spawn a new villager instead of farming.
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[initial_wheat=15,seed=1] _
+At step 1, there was 15 wheat, which is enough to spawn a new villager and still keep a reserve of one meal for every villager. When there are fewer than 5 villagers, enough wheat and free farmers, two Farmers should spawn a new villager instead of farming.
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[seed=2] _
+Warrior Elizabeth should go to the Cave to attack the Dragon.
+(violated 16 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[seed=3] _
+Warrior Jason should go to the Cave to attack the Dragon.
+Warrior Susan should go to the Cave to attack the Dragon.
+(violated 12 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[no_initial_warriors] _
+Warrior Carol should go to the Cave to attack the Dragon.
+Warrior Elizabeth should go to the Cave to attack the Dragon.
+Warrior Michael should go to the Cave to attack the Dragon.
+(violated 39 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[initial_wheat=15] _
+Warrior Elizabeth should go to the Cave to attack the Dragon.
+Warrior Kevin should go to the Cave to attack the Dragon.
+(violated 40 times in total, at steps 30)
+================================ Test Results =================================
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated:
+ - failed for: initial_wheat=15, initial_wheat=15,seed=1
+ - passed for: seed=1, seed=2, seed=3, no_initial_warriors
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated_at_the_end:
+ - failed for: seed=2, seed=3, no_initial_warriors, initial_wheat=15
+ - passed for: seed=1, initial_wheat=15,seed=1
+6 failed, 9 passed, 36 skipped in 1.79s

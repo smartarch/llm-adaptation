@@ -1,0 +1,64 @@
+from generated_adaptations.base_classes.dragon import DragonHuntAdaptation
+
+
+class SmartAdaptation(DragonHuntAdaptation):
+    # Village: eat once a villager has gone this many steps without food
+    VILLAGE_EAT_THRESHOLD = 2
+    # Cave: return to the Village once a villager has gone this many steps without food
+    CAVE_HUNGER_LIMIT = 3
+    WARRIOR_COST = 12
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def assign_in_village(self, components, environment, group_ids, step: int):
+        wheat = environment.farm.wheat
+        dragon_alive = environment.dragon.hp > 0
+        budget = wheat
+
+        assignments = {}
+
+        # 1. Feed the hungriest villagers first
+        ordered = sorted(components, key=lambda c: c.steps_since_meal, reverse=True)
+        for c in ordered:
+            if c.steps_since_meal >= self.VILLAGE_EAT_THRESHOLD and budget >= 1:
+                assignments[id(c)] = ("eat", c)
+                budget -= 1
+
+        rest = [c for c in components if id(c) not in assignments]
+
+        # 2. Spawn a warrior if there is enough wheat and two free villagers
+        spawn_pair = []
+        if dragon_alive and budget >= self.WARRIOR_COST:
+            free_farmers = [c for c in rest if c.role == "Farmer"]
+            free_warriors = [c for c in rest if c.role == "Warrior"]
+            pool = free_farmers + free_warriors
+            if len(pool) >= 2:
+                spawn_pair = pool[:2]
+                budget -= self.WARRIOR_COST
+
+        for c in spawn_pair:
+            assignments[id(c)] = ("spawn warrior", c)
+
+        # 3. Everyone else: warriors attack, farmers farm
+        for c in rest:
+            if id(c) in assignments:
+                continue
+            if c.role == "Warrior" and dragon_alive and c.hp > 0 and c.steps_since_meal <= 1:
+                assignments[id(c)] = ("cave", c)
+            else:
+                assignments[id(c)] = ("farm", c)
+
+        for group, c in assignments.values():
+            environment.assign_group(c, group)
+
+    def assign_in_cave(self, components, environment, group_ids, step: int):
+        dragon_alive = environment.dragon.hp > 0
+        for c in components:
+            if c.hp <= 0 or not dragon_alive:
+                environment.assign_group(c, "village")
+            elif c.steps_since_meal >= self.CAVE_HUNGER_LIMIT:
+                # Starving villagers deal no damage, so they go home to eat
+                environment.assign_group(c, "village")
+            else:
+                environment.assign_group(c, "attack")

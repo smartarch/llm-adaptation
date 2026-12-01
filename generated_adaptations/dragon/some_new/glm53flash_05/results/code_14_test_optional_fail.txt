@@ -1,0 +1,48 @@
+1
+...ssssssssssssssssssssssssssssssssssssFFFFFF......                      [100%]
+================================== FAILURES ===================================
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[seed=1] __
+Farmer Donald should stay in the Village.
+Farmer Helen should stay in the Village.
+Farmer Nancy should stay in the Village.
+(violated 9 times in total, at steps 6, 16, 17, 19, 21, 22, 26)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[seed=2] __
+Farmer Donald should stay in the Village.
+Farmer Helen should stay in the Village.
+Farmer Nancy should stay in the Village.
+(violated 12 times in total, at steps 6, 15, 16, 17, 19, 20, 22, 23)
+
+Warrior Laura moved to the Cave at step 17, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+Warrior Donna moved to the Cave at step 17, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+(violated 2 times in total, at steps 21)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[seed=3] __
+Farmer Donald should stay in the Village.
+(violated 6 times in total, at steps 6, 11, 16, 21, 29, 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[no_initial_warriors] _
+Farmer Helen should stay in the Village.
+Farmer Paul should stay in the Village.
+Farmer Nancy should stay in the Village.
+(violated 8 times in total, at steps 12, 13, 19, 23, 25, 26, 27)
+
+Warrior Donna moved to the Cave at step 13, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+Warrior Barbara moved to the Cave at step 21, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+(violated 2 times in total, at steps 17, 25)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[initial_wheat=15] _
+Farmer Donald should stay in the Village.
+Farmer Helen should stay in the Village.
+Farmer Nancy should stay in the Village.
+(violated 10 times in total, at steps 8, 9, 12, 13, 14, 19, 22)
+
+Warrior Kevin moved to the Cave at step 9, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated[initial_wheat=15,seed=1] _
+Farmer Donald should stay in the Village.
+Farmer Helen should stay in the Village.
+(violated 7 times in total, at steps 8, 9, 12, 13, 14, 22, 23)
+
+Warrior Kevin moved to the Cave at step 9, but they did not attack the Dragon at least 2 times in the next 4 steps. After moving to the Cave, a warrior should attack the Dragon at least 2 times before returning to the Village.
+================================ Test Results =================================
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated_at_the_end:
+ - passed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+6 failed, 9 passed, 36 skipped in 0.88s

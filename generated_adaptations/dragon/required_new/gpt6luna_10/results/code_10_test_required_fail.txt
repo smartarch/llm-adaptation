@@ -1,0 +1,48 @@
+1
+................F.....F.....F....FFFFFFssssssssssss                      [100%]
+================================== FAILURES ===================================
+_____________ TestAdaptSystem.test_no_invalid_assignments[seed=2] _____________
+In 'assign_in_village': Not enough wheat to spawn new villager. Cannot assign "Jason" to "spawn warrior".
+__________________ TestAdaptSystem.test_all_assigned[seed=2] __________________
+The following components have not been assigned to a group:
+- in 'assign_in_village': Jason (Warrior)
+Each component must be assigned exactly once.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated[seed=2] __
+Only 0 wheat will be left after step 22 (after the meals, spawning and farming in this step), but 1 villagers will have to eat in the next step (David). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 23 (after the meals, spawning and farming in this step), but 1 villagers will have to eat in the next step (David). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 24 (after the meals, spawning and farming in this step), but 2 villagers will have to eat in the next step (David, Jason). Keep enough wheat in reserve for the meals that are due.
+(violated 7 times in total, at steps 22, 23, 24, 25, 26, 27, 28)
+
+Villager David has not eaten for 6 steps, so they are starving (step 24). Every villager must eat at least once in every 6 consecutive steps.
+Villager Jason has not eaten for 6 steps, so they are starving (step 26). Every villager must eat at least once in every 6 consecutive steps.
+Villager Jason has not eaten for 7 steps, so they are starving (step 27). Every villager must eat at least once in every 6 consecutive steps.
+(violated 4 times in total, at steps 24, 26, 27, 28)
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=1] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=2] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=3] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[no_initial_warriors] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[initial_wheat=15] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[initial_wheat=15,seed=1] _
+To win the game, the Dragon must be killed.
+================================ Test Results =================================
+TestAdaptSystem::test_no_repeated_assignments:
+ - passed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_groups:
+ - passed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_assignments:
+ - failed for: seed=2
+ - passed for: seed=1, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_all_assigned:
+ - failed for: seed=2
+ - passed for: seed=1, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptRequiredConstraints::test_no_required_constraints_violated:
+ - failed for: seed=2
+ - passed for: seed=1, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptRequiredConstraints::test_no_required_constraints_violated_at_the_end:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+9 failed, 30 passed, 12 skipped in 1.28s

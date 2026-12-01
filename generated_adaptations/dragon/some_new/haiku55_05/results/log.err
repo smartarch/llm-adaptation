@@ -1,0 +1,30 @@
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...FKq1rtEgYAzeMust35sBgB')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...qRWBbz0wx6fB79e+haGAE=')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...WMeBRDI1CMUBxtYukYAQ==')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...ZV6d8T1096NJAmr6l1CRgB')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...q92xaByLWTCJJAMV4YAQ==')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...X9JoWAsDRn/OLMit5XGAE=')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...oiTA2EDL54t7XJIaZRGAE=')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...SsfxC0MxVRXVhFgMQYAQ==')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...TmiNdZGdZkaHqmFi5HGAE=')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(
+c:\Users\micha\OneDrive - Univerzita Karlova\research\2024-LLM-DEECo\llm-adaptation\.venv\Lib\site-packages\pydantic\main.py:387: UserWarning: Pydantic serializer warnings:
+  Expected `Union[TextBlock, ToolUseBlock]` but got `TextBlock` with value `TextBlock(text=None, type...pOg8euSPT4bjFh/wvvZRgB')` - serialized value may not be as expected
+  return self.__pydantic_serializer__.to_python(

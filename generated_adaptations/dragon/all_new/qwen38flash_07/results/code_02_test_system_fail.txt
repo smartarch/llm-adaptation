@@ -1,0 +1,37 @@
+1
+....F.....F.....F..FF.F..FFssssssssssssssssssssssss                      [100%]
+================================== FAILURES ===================================
+____________ TestAdaptSystem.test_no_repeated_assignments[seed=2] _____________
+TypeError on line 67 in assign_in_village: object of type 'int' has no len()
+_______________ TestAdaptSystem.test_no_invalid_groups[seed=2] ________________
+TypeError on line 67 in assign_in_village: object of type 'int' has no len()
+_____________ TestAdaptSystem.test_no_invalid_assignments[seed=2] _____________
+TypeError on line 67 in assign_in_village: object of type 'int' has no len()
+________ TestAdaptSystem.test_no_invalid_assignments[initial_wheat=15] ________
+In 'assign_in_village': Not enough wheat for a meal. Cannot assign "Margaret" to "eat".
+____ TestAdaptSystem.test_no_invalid_assignments[initial_wheat=15,seed=1] _____
+In 'assign_in_village': Not enough wheat for a meal. Cannot assign "Margaret" to "eat".
+__________________ TestAdaptSystem.test_all_assigned[seed=2] __________________
+TypeError on line 67 in assign_in_village: object of type 'int' has no len()
+_____________ TestAdaptSystem.test_all_assigned[initial_wheat=15] _____________
+The following components have not been assigned to a group:
+- in 'assign_in_village': Margaret (Farmer)
+Each component must be assigned exactly once.
+_________ TestAdaptSystem.test_all_assigned[initial_wheat=15,seed=1] __________
+The following components have not been assigned to a group:
+- in 'assign_in_village': Margaret (Farmer)
+Each component must be assigned exactly once.
+================================ Test Results =================================
+TestAdaptSystem::test_no_repeated_assignments:
+ - failed for: seed=2
+ - passed for: seed=1, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_groups:
+ - failed for: seed=2
+ - passed for: seed=1, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_assignments:
+ - failed for: seed=2, initial_wheat=15, initial_wheat=15,seed=1
+ - passed for: seed=1, seed=3, no_initial_warriors
+TestAdaptSystem::test_all_assigned:
+ - failed for: seed=2, initial_wheat=15, initial_wheat=15,seed=1
+ - passed for: seed=1, seed=3, no_initial_warriors
+8 failed, 19 passed, 24 skipped in 0.48s

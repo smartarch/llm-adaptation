@@ -1,0 +1,33 @@
+1
+...ssssssssssssssssssssssssssssssssssss......FFFFFF                      [100%]
+================================== FAILURES ===================================
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[seed=1] _
+Warrior Jeff should go to the Cave to attack the Dragon.
+Warrior Karen should go to the Cave to attack the Dragon.
+Warrior Kimberly should go to the Cave to attack the Dragon.
+(violated 56 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[seed=2] _
+Warrior Jeff should go to the Cave to attack the Dragon.
+Warrior Karen should go to the Cave to attack the Dragon.
+Warrior Kenneth should go to the Cave to attack the Dragon.
+(violated 44 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[seed=3] _
+Warrior Anthony should go to the Cave to attack the Dragon.
+Warrior Karen should go to the Cave to attack the Dragon.
+Warrior Kenneth should go to the Cave to attack the Dragon.
+(violated 66 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[no_initial_warriors] _
+Warrior Karen should go to the Cave to attack the Dragon.
+Warrior Kimberly should go to the Cave to attack the Dragon.
+(violated 31 times in total, at steps 30)
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[initial_wheat=15] _
+Warrior Margaret should go to the Cave to attack the Dragon.
+_ TestAdaptOptionalConstraints.test_no_optional_constraints_violated_at_the_end[initial_wheat=15,seed=1] _
+Warrior Karen should go to the Cave to attack the Dragon.
+(violated 22 times in total, at steps 30)
+================================ Test Results =================================
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated:
+ - passed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptOptionalConstraints::test_no_optional_constraints_violated_at_the_end:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+6 failed, 9 passed, 36 skipped in 1.35s

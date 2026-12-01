@@ -1,0 +1,214 @@
+Loaded 2 messages from generated_adaptations\dragon\required_new\haiku55_06.
+Querying LLM with prompt 01_user.
+[33mTOKENS USED:
+Input: 2182, Output: 3628 (reasoning: 0)
+Response time (seconds): 17.8
+[0m
+LLM response saved to '02_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_02.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_02 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_02 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_02 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_02 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_02.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_02", "log_dir.append": "/required_new/haiku55_06/code_02", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_02.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_02", "log_dir.append": "/required_new/haiku55_06/code_02", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_02.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_02", "log_dir.append": "/required_new/haiku55_06/code_02", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_02.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.0, avg. steps: None
+Querying LLM with prompt 03_test.
+[33mTOKENS USED:
+Input: 4949, Output: 6957 (reasoning: 0)
+Response time (seconds): 32.6
+[0m
+LLM response saved to '04_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_04.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_04 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_04 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_04 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_04 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_04.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_04", "log_dir.append": "/required_new/haiku55_06/code_04", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_04.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_04", "log_dir.append": "/required_new/haiku55_06/code_04", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_04.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_04", "log_dir.append": "/required_new/haiku55_06/code_04", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_04.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.0, avg. steps: None
+Querying LLM with prompt 05_test.
+[33mTOKENS USED:
+Input: 8025, Output: 4380 (reasoning: 0)
+Response time (seconds): 20.2
+[0m
+LLM response saved to '06_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_06.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_06 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_06 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_06 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_06 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_06.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_06", "log_dir.append": "/required_new/haiku55_06/code_06", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_06.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_06", "log_dir.append": "/required_new/haiku55_06/code_06", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_06.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_06", "log_dir.append": "/required_new/haiku55_06/code_06", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_06.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.3, avg. steps: 25.0
+Querying LLM with prompt 07_test.
+[33mTOKENS USED:
+Input: 11110, Output: 4494 (reasoning: 0)
+Response time (seconds): 20.7
+[0m
+LLM response saved to '08_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_08.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_08 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_08 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_08 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_08 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_08.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_08", "log_dir.append": "/required_new/haiku55_06/code_08", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_08.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_08", "log_dir.append": "/required_new/haiku55_06/code_08", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_08.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_08", "log_dir.append": "/required_new/haiku55_06/code_08", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_08.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.3, avg. steps: 26.0
+Querying LLM with prompt 09_test.
+[33mTOKENS USED:
+Input: 14099, Output: 3716 (reasoning: 0)
+Response time (seconds): 16.2
+[0m
+LLM response saved to '10_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_10.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_10 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_10 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_10 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_10 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_10.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_10", "log_dir.append": "/required_new/haiku55_06/code_10", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_10.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_10", "log_dir.append": "/required_new/haiku55_06/code_10", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_10.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_10", "log_dir.append": "/required_new/haiku55_06/code_10", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_10.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.3, avg. steps: 25.0
+Querying LLM with prompt 11_test.
+[33mTOKENS USED:
+Input: 17141, Output: 4453 (reasoning: 0)
+Response time (seconds): 19.9
+[0m
+LLM response saved to '12_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_12.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_12 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_12 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_12 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_12 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_12.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_12", "log_dir.append": "/required_new/haiku55_06/code_12", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_12.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_12", "log_dir.append": "/required_new/haiku55_06/code_12", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_12.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_12", "log_dir.append": "/required_new/haiku55_06/code_12", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_12.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.3, avg. steps: 28.0
+Querying LLM with prompt 13_test.
+[33mTOKENS USED:
+Input: 20212, Output: 5668 (reasoning: 0)
+Response time (seconds): 26.3
+[0m
+LLM response saved to '14_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_14.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_14 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_14 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_14 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_14 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_14.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_14", "log_dir.append": "/required_new/haiku55_06/code_14", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_14.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_14", "log_dir.append": "/required_new/haiku55_06/code_14", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_14.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_14", "log_dir.append": "/required_new/haiku55_06/code_14", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_14.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.0, avg. steps: None
+Querying LLM with prompt 15_test.
+[33mTOKENS USED:
+Input: 23613, Output: 7458 (reasoning: 0)
+Response time (seconds): 34.9
+[0m
+LLM response saved to '16_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_16.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_16 --variant=required_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_16 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_16 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_16 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_16.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_16", "log_dir.append": "/required_new/haiku55_06/code_16", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_16.SmartAdaptation"} -s 1 -e 1
+    StdErr: 18 lines
+    In 'assign_in_village': Missing assignment for: Anthony
+    In 'assign_in_village': Not enough wheat for a meal. Cannot assign "Anthony" to "eat".
+    In 'assign_in_village': Missing assignment for: Anthony
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_16", "log_dir.append": "/required_new/haiku55_06/code_16", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_16.SmartAdaptation"} -s 2 -e 2
+    StdErr: 12 lines
+    In 'assign_in_village': Missing assignment for: Donna
+    In 'assign_in_village': Missing assignment for: John
+    In 'assign_in_village': Missing assignment for: Anthony
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_16", "log_dir.append": "/required_new/haiku55_06/code_16", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_16.SmartAdaptation"} -s 3 -e 3
+    StdErr: 8 lines
+    In 'assign_in_village': Missing assignment for: Kevin
+    In 'assign_in_village': Not enough wheat for a meal. Cannot assign "Kevin" to "eat".
+    In 'assign_in_village': Missing assignment for: Kevin
+Winrate: 0.7, avg. steps: 23.5
+Querying LLM with prompt 17_test.
+[33mTOKENS USED:
+Input: 30773, Output: 3955 (reasoning: 0)
+Response time (seconds): 17.4
+[0m
+LLM response saved to '18_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_18.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_18 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_18 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_18 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_18 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_18.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_18", "log_dir.append": "/required_new/haiku55_06/code_18", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_18.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_18", "log_dir.append": "/required_new/haiku55_06/code_18", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_18.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_18", "log_dir.append": "/required_new/haiku55_06/code_18", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_18.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 26.0
+Querying LLM with prompt 19_test.
+[33mTOKENS USED:
+Input: 33789, Output: 2633 (reasoning: 0)
+Response time (seconds): 10.4
+[0m
+LLM response saved to '20_llm.md'.
+Code block saved to 'generated_adaptations\dragon\required_new\haiku55_06\code_20.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_20 --variant=required_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_20 --variant=required_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_20 --variant=required_new --tests=optional
+Test exit code: 1
+Running tests (required): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=haiku55_06/code_20 --variant=required_new --tests=required
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\required_new\haiku55_06\code_20.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_20", "log_dir.append": "/required_new/haiku55_06/code_20", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_20.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_20", "log_dir.append": "/required_new/haiku55_06/code_20", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_20.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "required_new/haiku55_06/code_20", "log_dir.append": "/required_new/haiku55_06/code_20", "adaptation_name": "generated_adaptations.dragon.required_new.haiku55_06.code_20.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 27.0
+Reached the maximum number of iterations (10). Stopping.

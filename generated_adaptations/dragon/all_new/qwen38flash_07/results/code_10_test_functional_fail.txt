@@ -1,0 +1,37 @@
+1
+...ssssssssssssssssssssssssFF....FFF...ssssssssssss                      [100%]
+================================== FAILURES ===================================
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated[seed=1] __
+Only 0 wheat will be left after step 9 (after the meals, spawning and farming in this step), but 2 villagers will have to eat in the next step (Maria, Kevin). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 10 (after the meals, spawning and farming in this step), but 2 villagers will have to eat in the next step (Maria, Kevin). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 11 (after the meals, spawning and farming in this step), but 3 villagers will have to eat in the next step (Maria, Kevin, Donna). Keep enough wheat in reserve for the meals that are due.
+(violated 8 times in total, at steps 9, 10, 11, 12, 13, 14, 15, 16)
+
+Villager Maria has not eaten for 6 steps, so they are starving (step 11). Every villager must eat at least once in every 6 consecutive steps.
+Villager Kevin has not eaten for 6 steps, so they are starving (step 11). Every villager must eat at least once in every 6 consecutive steps.
+Villager Maria has not eaten for 7 steps, so they are starving (step 12). Every villager must eat at least once in every 6 consecutive steps.
+(violated 11 times in total, at steps 11, 12, 13, 14, 15, 16)
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated[seed=2] __
+Only 0 wheat will be left after step 9 (after the meals, spawning and farming in this step), but 2 villagers will have to eat in the next step (Maria, Kevin). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 10 (after the meals, spawning and farming in this step), but 3 villagers will have to eat in the next step (Maria, Kevin, Daniel). Keep enough wheat in reserve for the meals that are due.
+Only 0 wheat will be left after step 11 (after the meals, spawning and farming in this step), but 4 villagers will have to eat in the next step (Maria, Kevin, Daniel, Donna). Keep enough wheat in reserve for the meals that are due.
+(violated 9 times in total, at steps 9, 10, 11, 12, 13, 14, 15, 16, 17)
+
+Villager Maria has not eaten for 6 steps, so they are starving (step 11). Every villager must eat at least once in every 6 consecutive steps.
+Villager Kevin has not eaten for 6 steps, so they are starving (step 11). Every villager must eat at least once in every 6 consecutive steps.
+Villager Maria has not eaten for 7 steps, so they are starving (step 12). Every villager must eat at least once in every 6 consecutive steps.
+(violated 17 times in total, at steps 11, 12, 13, 14, 15, 16, 17)
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=1] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=2] _
+To win the game, the Dragon must be killed.
+_ TestAdaptRequiredConstraints.test_no_required_constraints_violated_at_the_end[seed=3] _
+To win the game, the Dragon must be killed.
+================================ Test Results =================================
+TestAdaptRequiredConstraints::test_no_required_constraints_violated:
+ - failed for: seed=1, seed=2
+ - passed for: seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptRequiredConstraints::test_no_required_constraints_violated_at_the_end:
+ - failed for: seed=1, seed=2, seed=3
+ - passed for: no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+5 failed, 10 passed, 36 skipped in 0.80s

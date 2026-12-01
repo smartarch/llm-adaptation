@@ -1,0 +1,129 @@
+from generated_adaptations.base_classes.dragon import DragonHuntAdaptation
+
+
+class SmartAdaptation(DragonHuntAdaptation):
+    """
+    Farmers produce and spawn, warriors fight.
+
+    Village:
+      - eat: hungry (>= 3 steps), most hungry first, capped by wheat
+      - spawn farmer: early, while fewer than 6 farmers exist (10 wheat per new farmer)
+      - spawn warrior: fed pairs (farmers first, keeping one farmer on the farm)
+                       for 12 wheat per new warrior; warrior recovery when none exist
+      - cave: fed warriors with hp >= 2
+      - farm: everyone else
+
+    Cave:
+      - village: hungry (>= 3 steps) or hp <= 1
+      - attack: everyone else
+    """
+
+    EAT_THRESHOLD = 3
+    FED_MAX_STEPS = 2
+    FARMER_COST = 10
+    WARRIOR_COST = 12
+    EARLY_STEPS = 6
+    TARGET_FARMERS = 6
+    MIN_HP_TO_ATTACK = 2
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def assign_in_village(self, components, environment, group_ids, step: int):
+        wheat = environment.farm.wheat
+        farmers_total = len(environment.farmers)
+        warriors_total = len(environment.warriors)
+
+        # 1) Eat: most hungry first, never more meals than wheat in stock
+        hungry = [c for c in components if c.steps_since_meal >= self.EAT_THRESHOLD]
+        hungry.sort(key=lambda c: c.steps_since_meal, reverse=True)
+        eat_list = hungry[:max(0, int(wheat))]
+        eat_ids = {id(c) for c in eat_list}
+        wheat_left = wheat - len(eat_list)
+
+        pool = [c for c in components if id(c) not in eat_ids]
+
+        # 2) Spawns: each pair of fed villagers produces ONE new villager
+        used = set()
+        spawn_groups = []  # list of (group_id, [c1, c2])
+        new_farmers = 0
+        new_warriors = 0
+        early = step < self.EARLY_STEPS
+
+        def free_fed(role):
+            return sorted(
+                [c for c in pool if c.role == role
+                 and c.steps_since_meal <= self.FED_MAX_STEPS and id(c) not in used],
+                key=lambda c: c.steps_since_meal,
+            )
+
+        while True:
+            fed_f = free_fed("Farmer")
+            fed_w = free_fed("Warrior")
+            farmers_free = sum(1 for c in pool
+                               if c.role == "Farmer" and id(c) not in used)
+
+            choice = None
+            # Early economy: farmer pairs, while few farmers exist
+            if (early and farmers_total + new_farmers < self.TARGET_FARMERS
+                    and wheat_left >= self.FARMER_COST and len(fed_f) >= 2
+                    and farmers_free - 2 >= 1):
+                choice = ("spawn farmer", self.FARMER_COST, fed_f[:2])
+                new_farmers += 1
+
+            # Warrior recovery: no warriors anywhere, use any fed pair
+            elif (warriors_total + new_warriors == 0
+                  and wheat_left >= self.WARRIOR_COST
+                  and len(fed_f) + len(fed_w) >= 2):
+                cands = fed_f + fed_w
+                choice = ("spawn warrior", self.WARRIOR_COST, cands[:2])
+                new_warriors += 1
+
+            # Main phase: warrior pairs, farmers as spawners while one farmer keeps farming
+            elif wheat_left >= self.WARRIOR_COST:
+                if len(fed_f) >= 2 and farmers_free - 2 >= 1:
+                    choice = ("spawn warrior", self.WARRIOR_COST, fed_f[:2])
+                    new_warriors += 1
+                elif len(fed_w) >= 2:
+                    choice = ("spawn warrior", self.WARRIOR_COST, fed_w[:2])
+                    new_warriors += 1
+
+            if choice is None:
+                break
+
+            group, cost, pair = choice
+            spawn_groups.append((group, pair))
+            for c in pair:
+                used.add(id(c))
+            wheat_left -= cost
+
+        # 3) Remaining villagers: fed warriors with enough hp attack, the rest farm
+        cave_list = []
+        farm_list = []
+        for c in pool:
+            if id(c) in used:
+                continue
+            if (c.role == "Warrior"
+                    and c.steps_since_meal <= self.FED_MAX_STEPS
+                    and c.hp >= self.MIN_HP_TO_ATTACK):
+                cave_list.append(c)
+            else:
+                farm_list.append(c)
+
+        # Every component gets exactly one assignment
+        for c in eat_list:
+            environment.assign_group(c, "eat")
+        for group, pair in spawn_groups:
+            for c in pair:
+                environment.assign_group(c, group)
+        for c in cave_list:
+            environment.assign_group(c, "cave")
+        for c in farm_list:
+            environment.assign_group(c, "farm")
+
+    def assign_in_cave(self, components, environment, group_ids, step: int):
+        for c in components:
+            if c.steps_since_meal >= self.EAT_THRESHOLD or c.hp <= 1:
+                environment.assign_group(c, "village")
+            else:
+                environment.assign_group(c, "attack")

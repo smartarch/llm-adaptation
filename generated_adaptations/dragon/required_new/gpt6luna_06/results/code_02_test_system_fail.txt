@@ -1,0 +1,61 @@
+1
+...FFFFFFFFFFFFFFFFFFFFFFFFssssssssssssssssssssssss                      [100%]
+================================== FAILURES ===================================
+____________ TestAdaptSystem.test_no_repeated_assignments[seed=1] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+____________ TestAdaptSystem.test_no_repeated_assignments[seed=2] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+____________ TestAdaptSystem.test_no_repeated_assignments[seed=3] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+______ TestAdaptSystem.test_no_repeated_assignments[no_initial_warriors] ______
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_______ TestAdaptSystem.test_no_repeated_assignments[initial_wheat=15] ________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+____ TestAdaptSystem.test_no_repeated_assignments[initial_wheat=15,seed=1] ____
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_______________ TestAdaptSystem.test_no_invalid_groups[seed=1] ________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_______________ TestAdaptSystem.test_no_invalid_groups[seed=2] ________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_______________ TestAdaptSystem.test_no_invalid_groups[seed=3] ________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_________ TestAdaptSystem.test_no_invalid_groups[no_initial_warriors] _________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+__________ TestAdaptSystem.test_no_invalid_groups[initial_wheat=15] ___________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_______ TestAdaptSystem.test_no_invalid_groups[initial_wheat=15,seed=1] _______
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_____________ TestAdaptSystem.test_no_invalid_assignments[seed=1] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_____________ TestAdaptSystem.test_no_invalid_assignments[seed=2] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_____________ TestAdaptSystem.test_no_invalid_assignments[seed=3] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+______ TestAdaptSystem.test_no_invalid_assignments[no_initial_warriors] _______
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+________ TestAdaptSystem.test_no_invalid_assignments[initial_wheat=15] ________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+____ TestAdaptSystem.test_no_invalid_assignments[initial_wheat=15,seed=1] _____
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+__________________ TestAdaptSystem.test_all_assigned[seed=1] __________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+__________________ TestAdaptSystem.test_all_assigned[seed=2] __________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+__________________ TestAdaptSystem.test_all_assigned[seed=3] __________________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+___________ TestAdaptSystem.test_all_assigned[no_initial_warriors] ____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_____________ TestAdaptSystem.test_all_assigned[initial_wheat=15] _____________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+_________ TestAdaptSystem.test_all_assigned[initial_wheat=15,seed=1] __________
+TypeError on line 34 in assign_in_village: attribute name must be string, not 'list'
+================================ Test Results =================================
+TestAdaptSystem::test_no_repeated_assignments:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_groups:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_no_invalid_assignments:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+TestAdaptSystem::test_all_assigned:
+ - failed for: seed=1, seed=2, seed=3, no_initial_warriors, initial_wheat=15, initial_wheat=15,seed=1
+24 failed, 3 passed, 24 skipped in 0.40s

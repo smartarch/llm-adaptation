@@ -1,0 +1,136 @@
+Loaded 2 messages from generated_adaptations\dragon\all_new\glm53flash_07.
+Querying LLM with prompt 01_user.
+[33mTOKENS USED:
+Input: 1489, Output: 797 (reasoning: 226)
+Response time (seconds): 13.8
+[0m
+LLM response saved to '02_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_02.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_02 --variant=all_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_02 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_02 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_02 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_02.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_02", "log_dir.append": "/all_new/glm53flash_07/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_02.SmartAdaptation"} -s 1 -e 1
+    StdErr: 58 lines
+    In 'assign_in_village': Missing assignment for: George
+    In 'assign_in_village': Invalid group for Villager in Village: "4". It must be one of "farm", "cave", "spawn farmer", "spawn warrior", "eat".
+    In 'assign_in_village': Missing assignment for: George
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_02", "log_dir.append": "/all_new/glm53flash_07/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_02.SmartAdaptation"} -s 2 -e 2
+    StdErr: 58 lines
+    In 'assign_in_village': Missing assignment for: Ronald
+    In 'assign_in_village': Invalid group for Villager in Village: "4". It must be one of "farm", "cave", "spawn farmer", "spawn warrior", "eat".
+    In 'assign_in_village': Missing assignment for: Ronald
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_02", "log_dir.append": "/all_new/glm53flash_07/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_02.SmartAdaptation"} -s 3 -e 3
+    StdErr: 58 lines
+    In 'assign_in_village': Missing assignment for: Charles
+    In 'assign_in_village': Invalid group for Villager in Village: "4". It must be one of "farm", "cave", "spawn farmer", "spawn warrior", "eat".
+    In 'assign_in_village': Missing assignment for: Charles
+Winrate: 0.0, avg. steps: None
+Querying LLM with prompt 03_test.
+[33mTOKENS USED:
+Input: 7005, Output: 694 (reasoning: 64)
+Response time (seconds): 6.8
+[0m
+LLM response saved to '04_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_04.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_04 --variant=all_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_04 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_04 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_04 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_04.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_04", "log_dir.append": "/all_new/glm53flash_07/code_04", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_04.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_04", "log_dir.append": "/all_new/glm53flash_07/code_04", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_04.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_04", "log_dir.append": "/all_new/glm53flash_07/code_04", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_04.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 27.5
+Querying LLM with prompt 05_test.
+[33mTOKENS USED:
+Input: 8844, Output: 1081 (reasoning: 266)
+Response time (seconds): 11.2
+[0m
+LLM response saved to '06_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_06.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_06 --variant=all_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_06 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_06 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_06 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_06.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_06", "log_dir.append": "/all_new/glm53flash_07/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_06.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_06", "log_dir.append": "/all_new/glm53flash_07/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_06.SmartAdaptation"} -s 2 -e 2
+    StdErr: 1 lines
+    In 'assign_in_village': Component assigned into multiple groups: Susan
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_06", "log_dir.append": "/all_new/glm53flash_07/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_06.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 23.0
+Querying LLM with prompt 07_test.
+[33mTOKENS USED:
+Input: 11138, Output: 1213 (reasoning: 501)
+Response time (seconds): 13.0
+[0m
+LLM response saved to '08_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_08.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_08 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_08 --variant=all_new --tests=functional
+Test exit code: 0
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_08 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_08 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_08.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_08", "log_dir.append": "/all_new/glm53flash_07/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_08.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_08", "log_dir.append": "/all_new/glm53flash_07/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_08.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_08", "log_dir.append": "/all_new/glm53flash_07/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_08.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 24.666666666666668
+Querying LLM with prompt 09_test.
+[33mTOKENS USED:
+Input: 13661, Output: 1094 (reasoning: 398)
+Response time (seconds): 19.6
+[0m
+LLM response saved to '10_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_10.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_10 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_10 --variant=all_new --tests=functional
+Test exit code: 0
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_10 --variant=all_new --tests=optional
+Test exit code: 0
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_10 --variant=all_new --tests=all
+Test exit code: 0
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_10.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_10", "log_dir.append": "/all_new/glm53flash_07/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_10.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_10", "log_dir.append": "/all_new/glm53flash_07/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_10.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_10", "log_dir.append": "/all_new/glm53flash_07/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_10.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 24.666666666666668
+Querying LLM with prompt 11_pass.
+[33mTOKENS USED:
+Input: 14441, Output: 1094 (reasoning: 417)
+Response time (seconds): 13.1
+[0m
+LLM response saved to '12_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\glm53flash_07\code_12.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_12 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_12 --variant=all_new --tests=functional
+Test exit code: 0
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_12 --variant=all_new --tests=optional
+Test exit code: 0
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=glm53flash_07/code_12 --variant=all_new --tests=all
+Test exit code: 0
+Running simulation for 'generated_adaptations\dragon\all_new\glm53flash_07\code_12.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_12", "log_dir.append": "/all_new/glm53flash_07/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_12.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_12", "log_dir.append": "/all_new/glm53flash_07/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_12.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/glm53flash_07/code_12", "log_dir.append": "/all_new/glm53flash_07/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.glm53flash_07.code_12.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 21.0
+The generated code produces a good result (iteration: 6). Stopping further iterations.

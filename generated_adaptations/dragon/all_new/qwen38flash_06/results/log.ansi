@@ -1,0 +1,202 @@
+Loaded 2 messages from generated_adaptations\dragon\all_new\qwen38flash_06.
+Querying LLM with prompt 01_user.
+[33mTOKENS USED:
+Input: 1543, Output: 10883 (reasoning: 9492)
+Response time (seconds): 160.2
+[0m
+LLM response saved to '02_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_02.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_02 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_02 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_02 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_02 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_02.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_02", "log_dir.append": "/all_new/qwen38flash_06/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_02.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_02", "log_dir.append": "/all_new/qwen38flash_06/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_02.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_02", "log_dir.append": "/all_new/qwen38flash_06/code_02", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_02.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 25.0
+Querying LLM with prompt 03_test.
+[33mTOKENS USED:
+Input: 4545, Output: 22682 (reasoning: 22681)
+Response time (seconds): 335.9
+[0m
+LLM response saved to '04_llm.md'.
+No code block found in the LLM response.
+Querying LLM with prompt 05_missing_code.
+[33mTOKENS USED:
+Input: 4612, Output: 7664 (reasoning: 6243)
+Response time (seconds): 110.3
+[0m
+LLM response saved to '06_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_06.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_06 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_06 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_06 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_06 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_06.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_06", "log_dir.append": "/all_new/qwen38flash_06/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_06.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_06", "log_dir.append": "/all_new/qwen38flash_06/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_06.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_06", "log_dir.append": "/all_new/qwen38flash_06/code_06", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_06.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 23.5
+Querying LLM with prompt 07_test.
+[33mTOKENS USED:
+Input: 7850, Output: 5803 (reasoning: 4502)
+Response time (seconds): 93.3
+[0m
+LLM response saved to '08_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_08.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_08 --variant=all_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_08 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_08 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_08 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_08.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_08", "log_dir.append": "/all_new/qwen38flash_06/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_08.SmartAdaptation"} -s 1 -e 1
+    StdErr: 2 lines
+    In 'assign_in_village': Not enough wheat to spawn new villager. Cannot assign "Paul" to "spawn warrior".
+    In 'assign_in_village': Missing assignment for: Paul
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_08", "log_dir.append": "/all_new/qwen38flash_06/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_08.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_08", "log_dir.append": "/all_new/qwen38flash_06/code_08", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_08.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.3, avg. steps: 22.0
+Querying LLM with prompt 09_test.
+[33mTOKENS USED:
+Input: 10399, Output: 3090 (reasoning: 1859)
+Response time (seconds): 52.0
+[0m
+LLM response saved to '10_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_10.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_10 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_10 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_10 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_10 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_10.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_10", "log_dir.append": "/all_new/qwen38flash_06/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_10.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_10", "log_dir.append": "/all_new/qwen38flash_06/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_10.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_10", "log_dir.append": "/all_new/qwen38flash_06/code_10", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_10.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 24.0
+Querying LLM with prompt 11_test.
+[33mTOKENS USED:
+Input: 12660, Output: 5837 (reasoning: 4208)
+Response time (seconds): 118.6
+[0m
+LLM response saved to '12_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_12.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_12 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_12 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_12 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_12 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_12.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_12", "log_dir.append": "/all_new/qwen38flash_06/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_12.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_12", "log_dir.append": "/all_new/qwen38flash_06/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_12.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_12", "log_dir.append": "/all_new/qwen38flash_06/code_12", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_12.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 24.5
+Querying LLM with prompt 13_test.
+[33mTOKENS USED:
+Input: 15396, Output: 5772 (reasoning: 4230)
+Response time (seconds): 77.0
+[0m
+LLM response saved to '14_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_14.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_14 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_14 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_14 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_14 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_14.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_14", "log_dir.append": "/all_new/qwen38flash_06/code_14", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_14.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_14", "log_dir.append": "/all_new/qwen38flash_06/code_14", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_14.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_14", "log_dir.append": "/all_new/qwen38flash_06/code_14", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_14.SmartAdaptation"} -s 3 -e 3
+Winrate: 0.7, avg. steps: 24.5
+Querying LLM with prompt 15_test.
+[33mTOKENS USED:
+Input: 17913, Output: 2234 (reasoning: 862)
+Response time (seconds): 27.9
+[0m
+LLM response saved to '16_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_16.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_16 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_16 --variant=all_new --tests=functional
+Test exit code: 0
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_16 --variant=all_new --tests=optional
+Test exit code: 0
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_16 --variant=all_new --tests=all
+Test exit code: 0
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_16.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_16", "log_dir.append": "/all_new/qwen38flash_06/code_16", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_16.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_16", "log_dir.append": "/all_new/qwen38flash_06/code_16", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_16.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_16", "log_dir.append": "/all_new/qwen38flash_06/code_16", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_16.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 24.0
+Querying LLM with prompt 17_pass.
+[33mTOKENS USED:
+Input: 19383, Output: 6191 (reasoning: 4569)
+Response time (seconds): 78.2
+[0m
+LLM response saved to '18_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_18.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_18 --variant=all_new --tests=system
+Test exit code: 1
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_18 --variant=all_new --tests=functional
+Test exit code: 1
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_18 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_18 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_18.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_18", "log_dir.append": "/all_new/qwen38flash_06/code_18", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_18.SmartAdaptation"} -s 1 -e 1
+    StdErr: 4 lines
+    In 'assign_in_village': Missing assignment for: Donald
+    In 'assign_in_village': Not enough wheat for a meal. Cannot assign "Patricia" to "eat".
+    In 'assign_in_village': Missing assignment for: Patricia
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_18", "log_dir.append": "/all_new/qwen38flash_06/code_18", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_18.SmartAdaptation"} -s 2 -e 2
+    StdErr: 2 lines
+    In 'assign_in_village': Not enough wheat to spawn new villager. Cannot assign "Ronald" to "spawn farmer".
+    In 'assign_in_village': Missing assignment for: Ronald
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_18", "log_dir.append": "/all_new/qwen38flash_06/code_18", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_18.SmartAdaptation"} -s 3 -e 3
+    StdErr: 2 lines
+    In 'assign_in_village': Not enough wheat to spawn new villager. Cannot assign "William" to "spawn farmer".
+    In 'assign_in_village': Missing assignment for: William
+Winrate: 1.0, avg. steps: 24.0
+Querying LLM with prompt 19_test.
+[33mTOKENS USED:
+Input: 22844, Output: 3472 (reasoning: 1878)
+Response time (seconds): 67.6
+[0m
+LLM response saved to '20_llm.md'.
+Code block saved to 'generated_adaptations\dragon\all_new\qwen38flash_06\code_20.py'.
+Running tests (system): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_20 --variant=all_new --tests=system
+Test exit code: 0
+Running tests (functional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_20 --variant=all_new --tests=functional
+Test exit code: 0
+Running tests (optional): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_20 --variant=all_new --tests=optional
+Test exit code: 1
+Running tests (all): pytest generated_adaptations/tests -q --tb=short -rfExX --show-capture=no --color=no -p no:cacheprovider --example=dragon --adaptation_name=qwen38flash_06/code_20 --variant=all_new --tests=all
+Test exit code: 1
+Running simulation for 'generated_adaptations\dragon\all_new\qwen38flash_06\code_20.py'.
+  Run #1/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_20", "log_dir.append": "/all_new/qwen38flash_06/code_20", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_20.SmartAdaptation"} -s 1 -e 1
+  Run #2/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_20", "log_dir.append": "/all_new/qwen38flash_06/code_20", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_20.SmartAdaptation"} -s 2 -e 2
+  Run #3/3: python main.py dragon/configs/default.yaml generated_adaptations/configs/generated.yaml DSL/dragon.yaml --extra_config={"name": "all_new/qwen38flash_06/code_20", "log_dir.append": "/all_new/qwen38flash_06/code_20", "adaptation_name": "generated_adaptations.dragon.all_new.qwen38flash_06.code_20.SmartAdaptation"} -s 3 -e 3
+Winrate: 1.0, avg. steps: 20.666666666666668
+The generated code produces a good result (iteration: 10). Stopping further iterations.
