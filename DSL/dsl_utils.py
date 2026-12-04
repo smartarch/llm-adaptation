@@ -136,3 +136,28 @@ class Situation:
 
     def __str__(self):
         return self.name
+
+    def arrange_simulation(self, simulation):
+        """Arranges the initial state of the simulation (call after the simulation and the adaptation are initialized)."""
+        if self.arrange:
+            return self.arrange(simulation, **self.params)
+        return simulation
+
+
+def load_situations(config: dict) -> list[Situation]:
+    """The test situations defined in the config (`adaptation_params.prompt_template_params.situations`)."""
+    import importlib
+
+    situations_config = config.get("adaptation_params", {}).get("prompt_template_params", {}).get("situations", {})
+    situations = []
+    for name, situation_config in situations_config.items():
+        situation = Situation(name=name, config=config)
+        if "seed" in situation_config:
+            situation.seed = situation_config["seed"]
+        situation.steps = situation_config.get("steps", config["steps"])
+        if "arrange" in situation_config:
+            module, func_name = situation_config["arrange"].rsplit(".", 1)
+            situation.arrange = getattr(importlib.import_module(module), func_name)
+            situation.params = situation_config.get("params", {})
+        situations.append(situation)
+    return situations

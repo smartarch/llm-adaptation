@@ -16,6 +16,8 @@ parser.add_argument("--animation", "-a", default=False, action="store_true")
 parser.add_argument("config_files", type=str, nargs='+', help="Configuration yaml files.")
 parser.add_argument('--episode', '-e', type=int, help="Episode (iteration) number. It is used as part of the log file name.")
 parser.add_argument('--seed', '-s', type=int, help="Seed for random number generator.")
+parser.add_argument('--situation', type=str, help="Name of a test situation from the config (`adaptation_params.prompt_template_params.situations`): "
+                                                  "its seed (overrides --seed), number of steps and arrangement of the initial state are used.")
 parser.add_argument('--extra_config', type=str, help="Extra configuration as JSON string (serialized dict).")
 args = parser.parse_args()
 
@@ -50,6 +52,15 @@ elif example == "dragon":
 else:
     raise ValueError(f"Unknown example: {example}")
 
+situation = None
+if args.situation is not None:  # a test situation (as in the tests of the generated adaptations): its seed, steps and initial state
+    from DSL.dsl_utils import load_situations
+    situations = {s.name: s for s in load_situations(config)}
+    if args.situation not in situations:
+        raise ValueError(f"Unknown situation: {args.situation} (available: {', '.join(situations)})")
+    situation = situations[args.situation]
+    args.seed = situation.seed
+
 if args.seed is not None:
     if config.get("tensorflow_needed", False):
         from keras.utils import set_random_seed
@@ -60,6 +71,8 @@ if args.seed is not None:
 adaptation = import_adaptation(config)
 simulation = Simulation(adaptation.adapt, config)
 adaptation.init(simulation)
+if situation is not None:
+    simulation = situation.arrange_simulation(simulation)
 
 if args.animation:
     visualizer = Visualizer(simulation)
@@ -69,7 +82,7 @@ simulation.add_stats(stats)
 stats.write_header()
 
 print("\nRunning simulation...\n")
-simulation.run_simulation()
+simulation.run_simulation(situation.steps if situation is not None else None)
 print("\nSimulation done")
 
 adaptation.end(simulation)

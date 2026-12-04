@@ -21,13 +21,18 @@ from langchain_anthropic import ChatAnthropic
 
 from adaptations.llm import LLMTokenUsage
 from generated_adaptations.generator_utils import adaptation_config, simulation_configs
-from utils import Logger
+from DSL.dsl_utils import load_situations
+from utils import Logger, read_configs
 
 load_dotenv(find_dotenv(), override=True)  # take environment variables from .env
 
 
 FARM_GOOD_DAMAGE = 60  # damage threshold for a good adaptation in the farm example
 DRAGON_GOOD_STEPS = 23  # average steps threshold for a good adaptation in the dragon example
+
+
+def simulation_runs_type(value: str) -> int | Literal["situations"]:
+    return "situations" if value == "situations" else int(value)
 
 
 def parse_arguments(cmdline_args=None):
@@ -42,7 +47,9 @@ def parse_arguments(cmdline_args=None):
         "some=feedback from the system + required + the \"some\" subset of the optional functional constraints\n"
         "all=feedback from the system + required + all optional functional constraints\n"
         "result=simulation result only (winrate/damage)")
-    parser.add_argument("--simulation_runs", type=int, default=3, help="Number of runs of simulation for evaluation.")
+    parser.add_argument("--simulation_runs", type=simulation_runs_type, default="situations",
+                        help="Runs of the simulation for evaluation: a number of runs (with seeds 1, 2, ...), "
+                             "or \"situations\" for one run in each test situation (the same initial states as in the tests).")
     parser.add_argument("--llm", type=str, default="gpt-4.1-mini-2025-04-14", help="LLM to use.")
     if cmdline_args is None:
         return parser.parse_args()
@@ -241,18 +248,24 @@ def prepare_config(folder, code_file):
     return adaptation_config(adaptation_name, example, variant)
 
 
-def run_simulation(folder, code_file, repeats=3, start=1):
+def run_simulation(folder, code_file, runs: int | Literal["situations"] = 3):
+    """Runs the simulation `runs` times (with seeds 1, 2, ...), or once in each test situation if `runs == "situations"`."""
     print(f"Running simulation for '{code_file}'.")
     example, _ = get_example_variant(folder)
 
     configs = simulation_configs(example=example)
     extra_config = '--extra_config=' + json.dumps(prepare_config(folder, code_file))
 
-    log_files = []
-    for repeat in range(repeats):
-        print(f"  Run #{repeat + start}/{repeats + start - 1}", end=': ')
+    if runs == "situations":  # the same initial states as in the tests
+        runs_args = [["--situation", situation.name] for situation in load_situations(read_configs(configs))]
+    else:
+        runs_args = [["-s", str(seed)] for seed in range(1, runs + 1)]
 
-        run_args = [sys.executable, "main.py", *configs, extra_config, "-s", str(repeat + start), "-e", str(repeat + start)]
+    log_files = []
+    for repeat, args in enumerate(runs_args):
+        print(f"  Run #{repeat + 1}/{len(runs_args)}", end=': ')
+
+        run_args = [sys.executable, "main.py", *configs, extra_config, *args, "-e", str(repeat + 1)]
         print(" ".join(["python"] + run_args[1:]))
 
         # set the Python path

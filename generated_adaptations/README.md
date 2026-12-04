@@ -30,6 +30,8 @@ In modes `some` and `all`, when an optional constraint (of the mode) is violated
 
 The AM is **valid** if it satisfies the system and the required functional constraints; the optional constraints only give feedback. The loop stops when the AM is valid and the simulation result is good enough (`verdict`).
 
+The simulation result comes from the runs selected by `--simulation_runs`: a number of runs with seeds 1, 2, ..., or `situations` (default) for one run in each test situation of the DSL config (the same initial states as in the tests, e.g. the 6 situations in [`DSL/dragon.yaml`](../DSL/dragon.yaml)). The situations are applied by `main.py --situation NAME`.
+
 In every iteration, the system, required and all optional constraints are also checked separately (`results/code_XX_test_{system,functional,optional}_{pass,fail}.txt`) for the analysis (in mode `some`, also the "some" optional constraints: `results/code_XX_test_optional_some_*.txt`). In modes `required`, `some` and `all`, the report of that level is saved as well (`results/code_XX_test_{required,some,all}_*.txt`).
 
 ## Prompt generation

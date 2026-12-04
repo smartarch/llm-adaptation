@@ -7,7 +7,7 @@ from typing import TypeVar
 
 import pytest
 
-from DSL.dsl_utils import Situation
+from DSL.dsl_utils import load_situations
 from base_classes.adaptation import import_adaptation
 from base_classes.simulation import ComponentAlreadyAssignedError, AssignmentError, InvalidGroupError, \
     MissingAssignmentError, UserConstraintError, InvalidAssignmentError, Simulation
@@ -135,25 +135,7 @@ class TestAdaptBase:
         config = read_configs(simulation_configs(example, required=load_required(tests), optional=load_optional(tests)))
         config = nested_update(config, adaptation_config(adaptation_name, example, variant))
 
-        situations_config = config.get("adaptation_params", {}).get("prompt_template_params", {}).get("situations", {})
-        situations = []
-        for name, situation_config in situations_config.items():
-            situation = Situation(name=name, config=config)
-            if "seed" in situation_config:
-                situation.seed = situation_config["seed"]
-            if "steps" in situation_config:
-                situation.steps = situation_config["steps"]
-            else:
-                situation.steps = config["steps"]
-            if "arrange" in situation_config:
-                module, func_name = situation_config["arrange"].rsplit(".", 1)
-                arrange_module = importlib.import_module(module)
-                arrange_func = getattr(arrange_module, func_name)
-                situation.arrange = arrange_func
-                if "params" in situation_config:
-                    situation.params = situation_config["params"]
-            situations.append(situation)
-        metafunc.parametrize("situation", situations, ids=str)
+        metafunc.parametrize("situation", load_situations(config), ids=str)
 
     @staticmethod
     def init_simulation(situation, simulation_class) -> Simulation:
@@ -161,10 +143,7 @@ class TestAdaptBase:
         adaptation = import_adaptation(situation.config)
         simulation = simulation_class(adaptation.adapt, situation.config)
         adaptation.init(simulation)
-
-        if situation.arrange:
-            simulation = situation.arrange(simulation, **situation.params)
-        return simulation
+        return situation.arrange_simulation(simulation)
 
     @staticmethod
     def run_simulation_with_assert_after_each_adapt(simulation, steps, assert_after_each_adapt, immediate=True, message=None):
