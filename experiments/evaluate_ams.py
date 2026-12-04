@@ -62,9 +62,13 @@ def run_game(code_file: Path, situation: Situation) -> dict:
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         from dragon.simulation import DragonHuntSimulation
         from generated_adaptations.tests.dragon import remove_warriors, set_initial_wheat
-        adaptation = import_adaptation(config)
-        simulation = DragonHuntSimulation(adaptation.adapt, config)
-        adaptation.init(simulation)
+        try:
+            adaptation = import_adaptation(config)
+            simulation = DragonHuntSimulation(adaptation.adapt, config)
+            adaptation.init(simulation)
+        except Exception as e:  # the AM cannot even be loaded (e.g., a NameError in the code): the game is not played
+            return {"am": am_name(code_file), "seed": situation.seed, "warriors": situation.warriors, "wheat": situation.wheat,
+                    "won": False, "steps": None, "dragon_hp": None, "exceptions": 1, f"system: {type(e).__name__}": True}
         if not situation.warriors:
             simulation = remove_warriors(simulation)
         simulation = set_initial_wheat(simulation, situation.wheat)
