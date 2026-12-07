@@ -26,11 +26,11 @@ The `--mode` option selects the feedback given to the LLM after each iteration:
 
 When the tests of the mode pass, but the simulation result is not good enough, `prompts/{example}_testpass.md` is used instead.
 
-In modes `some` and `all`, when an optional constraint (of the mode) is violated, the prompt says that only the system and required tests must be fixed: `prompts/dragon_test_req_pass_opt_fail.md` if the system and required tests pass, `prompts/dragon_test_req_fail_opt_fail.md` otherwise. If only the system or required tests fail, `prompts/{example}_testfail.md` is used as in the other modes. The farm does not have these prompts yet.
+In modes `some` and `all`, when an optional constraint (of the mode) is violated, the prompt says that only the system and required tests must be fixed: `prompts/dragon_test_req_pass_opt_fail.md` if the system and required tests pass, `prompts/dragon_test_req_fail_opt_fail.md` otherwise. If only the system or required tests fail, `prompts/{example}_testfail.md` is used as in the other modes. 
 
 The AM is **valid** if it satisfies the system and the required functional constraints; the optional constraints only give feedback. The loop stops when the AM is valid and the simulation result is good enough (`verdict`).
 
-The simulation result comes from the runs selected by `--simulation_runs`: a number of runs with seeds 1, 2, ..., or `situations` (default) for one run in each test situation of the DSL config (the same initial states as in the tests, e.g. the 6 situations in [`DSL/dragon.yaml`](../DSL/dragon.yaml)). The situations are applied by `main.py --situation NAME`.
+The simulation result comes from the runs selected by `--simulation_runs`: a number of runs with seeds 1, 2, ..., or `situations` (default) for one run in each test situation of the DSL config (the same initial states as in the tests, e.g. the 6 situations in [`DSL/dragon.yaml`](../DSL/dragon.yaml)). A situation with `evaluate_efficiency: false` is used only in the tests (e.g. the one-step situations of the farm in [`DSL/drones.yaml`](../DSL/drones.yaml)). The situations are applied by `main.py --situation NAME`.
 
 In every iteration, the system, required and all optional constraints are also checked separately (`results/code_XX_test_{system,functional,optional}_{pass,fail}.txt`) for the analysis (in mode `some`, also the "some" optional constraints: `results/code_XX_test_optional_some_*.txt`). In modes `required`, `some` and `all`, the report of that level is saved as well (`results/code_XX_test_{required,some,all}_*.txt`).
 

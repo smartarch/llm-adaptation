@@ -209,9 +209,9 @@ class Simulation(abc.ABC):
             ensemble_instances = self.dsl_config.load_ensemble_instances_for_assignment(self, assignment_name)
             yield constraints, all_components, self._resolve_ensembles(ensemble_instances)
 
-        # global constraints
-        components = self.dsl_config.load_components_for_all_assignments(self)
-        all_components = list(components.values()) + self.beyond_control_components
+        # global constraints: all the components, also those that are not passed to any assignment
+        # (e.g., the drones that ran out of battery)
+        all_components = list(self.components) + self.beyond_control_components
         ensemble_instances = self.dsl_config.load_ensemble_instances_for_all_assignments(self)
         yield self.global_constraints, all_components, self._resolve_ensembles(ensemble_instances)
 

@@ -44,6 +44,12 @@ class SmartFarmSimulation(Simulation):
                     setattr(Bird, key, config["bird"][key])
                 else:
                     raise KeyError(f"Unknown bird attribute: {key}")
+        if "chargerParams" in config:  # "charger" is the location of the charger
+            for key in config["chargerParams"]:
+                if key in Charger.__dict__:
+                    setattr(Charger, key, config["chargerParams"][key])
+                else:
+                    raise KeyError(f"Unknown charger attribute: {key}")
 
     def actuate_components(self):
         # override to get custom actuation order
@@ -72,7 +78,11 @@ class SmartFarmSimulation(Simulation):
     def _check_group(self, drone: Drone, group_id: str, assignment: str | None):
         if drone in self.assignments:
             raise ComponentAlreadyAssignedError(drone)
+        if drone.state == DroneState.TERMINATED:
+            raise InvalidAssignmentError(f"{drone} ran out of battery and cannot be assigned to any group")
         if group_id.strip() == "idle":
+            return
+        elif group_id.strip() == "charging" and not self.config.get("noCharging", False):
             return
         elif group_id.strip().startswith("protecting"):
             try:
@@ -92,6 +102,8 @@ class SmartFarmSimulation(Simulation):
     def _assign_group(self, drone: Drone, group_id: str, assignment: str | None):
         if group_id.strip() == "idle":
             drone.assignTarget(None)
+        elif group_id.strip() == "charging":
+            drone.assignTarget(self.charger)
         elif group_id.strip().startswith("protecting"):
             drone.assignTarget(self._parse_field(group_id))
 
@@ -100,6 +112,7 @@ class SmartFarmSimulation(Simulation):
             "DroneState": DroneState,
             "Field": Field,
             "Drone": Drone,
+            "Charger": Charger,
         }
 
     def random_assign_and_simulate(self, protecting_count, steps):

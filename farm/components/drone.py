@@ -1,3 +1,4 @@
+import math
 from enum import StrEnum
 from typing import Optional, TYPE_CHECKING
 
@@ -63,6 +64,8 @@ class Drone(MovingComponent2D):
         self.checkBattery()
 
     def assignTarget(self, target: Optional[Field | Charger]):
+        if self.state == DroneState.TERMINATED:  # a drone that ran out of battery cannot be revived
+            return
         if self.target == target:
             print(f"Assigning same target to {repr(self)}: {target}")
             return
@@ -154,7 +157,7 @@ class Drone(MovingComponent2D):
 
     def protectsPoint(self, point: Point2D) -> bool:
         """Returns true if the point is protected by this drone."""
-        if self.state in (DroneState.IDLE, DroneState.TERMINATED):
+        if self.state in (DroneState.IDLE, DroneState.TERMINATED, DroneState.CHARGING):
             return False
         return self.location.distance(point) <= Drone.Radius
 
@@ -171,7 +174,33 @@ class Drone(MovingComponent2D):
         return Drone.MovingEnergyConsumption * time + safetyMargin
 
     @property
+    def energy_to_charger(self) -> float:
+        """Battery needed to fly from the current location to the charger (0 if the drone is already charging).
+
+        The drone moves by `Speed` in each step and reaches the target in the step in which it is closer than `Speed`,
+        so the flight takes floor(distance / Speed) + 1 steps (the drone runs out of battery if it arrives with 0).
+        """
+        if self.state == DroneState.CHARGING:
+            return 0
+        distance = self.location.distance(self.simulation.charger.location)
+        return Drone.MovingEnergyConsumption * (math.floor(distance / Drone.Speed) + 1)
+
+    @property
     def target_id(self):
         if self.target:
+            return self.target.id
+        return None
+
+    @property
+    def target_field(self):
+        """Id of the target field (the drone is moving to the field or protecting it), None otherwise."""
+        if isinstance(self.target, Field):
+            return self.target.id
+        return None
+
+    @property
+    def target_charger(self):
+        """Id of the charger (the drone is moving to the charger or charging), None otherwise."""
+        if isinstance(self.target, Charger):
             return self.target.id
         return None

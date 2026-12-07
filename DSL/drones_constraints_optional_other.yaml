@@ -1,0 +1,35 @@
+adaptation_params:  # this is purely technical
+  prompt_template_params:  # this is purely technical
+    # Optional functional constraints used only in the "all" experiments (protect with the right drones and keep a battery
+    # reserve): they only give additional feedback, they do not determine whether the AM is valid.
+    constraints:
+      closeness:
+        # only the drones that are not charging are considered
+        variables:
+          most_threatened_field: "max(FieldComps, key=lambda f: f.threat_level)"
+          available_drones: "[d for d in DroneComps if d.state != DroneState.TERMINATED and d not in ChargingEn]"
+          closest_drones: "sorted(available_drones, key=lambda d: most_threatened_field.distanceToCenter(d))[:most_threatened_field.drones_for_full_protection]"
+        constraint: "within(`0.8 * MAX`, MAX, `set(ProtectingEns[most_threatened_field]) == set(closest_drones)`)"  # protecting drones are the closest drones
+        reason: "The drones protecting the most threatened field should be the closest ones (of the drones that are not charging) in at least 80% of the steps."
+      keep_battery_reserve:
+        # pre-charging: the drones that are not needed for protection should charge in advance, so that charged drones are
+        # ready to replace the protecting ones (the greedy strategies let all the drones run low at about the same time)
+        variables:
+          MIN_AVERAGE_BATTERY: "0.4"
+          average_battery: "sum(d.battery for d in DroneComps) / len(DroneComps)"
+        constraint: "within(`0.8 * MAX`, MAX, `average_battery >= MIN_AVERAGE_BATTERY`)"
+        reason: "The average battery of the drones should be at least {MIN_AVERAGE_BATTERY} in at least 80% of the steps (it was {average_battery:.2f} at step {step}). The drones that are not needed for protection should charge in advance, so that charged drones are ready to replace the protecting drones when their battery runs low."
+      # replaced by keep_battery_reserve (forced moves of the drones when the most threatened field changes by one bird
+      # make it hard to formulate, see farm/README.md):
+#     consistency:
+#       # A drone "switches" when it protects (or flies to) a field and is assigned to protect a different field, other than
+#       # the most threatened one (moving to the most threatened field is required by fully_protect_most_threatened, and
+#       # the most threatened field often changes back and forth); going to the charger and back is not a switch either.
+#       # A drone that has switched MAX_SWITCHES times in the previous WINDOW steps must not switch again.
+#       variables:
+#         MAX_SWITCHES: "2"
+#         WINDOW: "20"
+#         most_threatened_field: "max(FieldComps, key=lambda f: f.threat_level)"
+#         switches: "lambda drone: isinstance(drone.target, Field) and any(drone in ProtectingEns[f] for f in ProtectingEns if f is not drone.target and f is not most_threatened_field)"
+#       constraint: "always(forall drone in `DroneComps`: within(`MAX_SWITCHES`, `-WINDOW`, `switches(drone)`) implies `not switches(drone)`)"
+#       reason: "{drone} was reassigned to a different field at step {step}, but it had already changed its field {MAX_SWITCHES} times in the previous {WINDOW} steps. To keep the protection efficient, drones shouldn't change the field they are protecting too often (at most {MAX_SWITCHES} times in {WINDOW} steps; moving to the most threatened field or to the charger does not count), since a drone needs time to fly to a new field."

@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 class Charger(StationaryComponent2D):
 
     ChargingRate = 0.01
+    ReleaseWhenFull = True  # False = a fully charged drone stays at the charger (state "charging") until it is reassigned
 
     def __init__(self, simulation, location: Point2D):
         super().__init__(simulation, location)
@@ -21,7 +22,8 @@ class Charger(StationaryComponent2D):
             drone.battery += Charger.ChargingRate
             if drone.battery >= 1:
                 drone.battery = 1
-                done_charging.append(drone)
+                if Charger.ReleaseWhenFull:
+                    done_charging.append(drone)
 
         for drone in done_charging:
             drone.assignTarget(None)  # stop charging

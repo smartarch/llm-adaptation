@@ -133,6 +133,7 @@ class Situation:
     config: dict
     arrange: Callable = None  # function to arrange the simulation (after initialization, before running tests)
     params: dict = dataclasses.field(default_factory=dict)  # additional parameters for the `arrange` function
+    evaluate_efficiency: bool = True  # False = only for the constraint verification, not in the simulation runs for the efficiency (`--simulation_runs situations`)
 
     def __str__(self):
         return self.name
@@ -155,6 +156,7 @@ def load_situations(config: dict) -> list[Situation]:
         if "seed" in situation_config:
             situation.seed = situation_config["seed"]
         situation.steps = situation_config.get("steps", config["steps"])
+        situation.evaluate_efficiency = situation_config.get("evaluate_efficiency", True)
         if "arrange" in situation_config:
             module, func_name = situation_config["arrange"].rsplit(".", 1)
             situation.arrange = getattr(importlib.import_module(module), func_name)

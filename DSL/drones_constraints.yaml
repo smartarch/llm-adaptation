@@ -1,38 +1,23 @@
 adaptation_params:  # this is purely technical
   prompt_template_params:  # this is purely technical
-
-    assignments:
-      assign_drones:
-        constraints:
-          no_overprotect:
-            constraint: "forall field in `FieldComps`: always(`len(ProtectingEns[field]) <= field.drones_for_full_protection`)"
-            reason: "Field {field.id} is overprotected ({field.drones_for_full_protection} drones for full protection, {len(ProtectingEns[field])} assigned), use the drones elsewhere."
-          fully_protect_most_threatened:
-            variables:
-              most_threatened_field: "max(FieldComps, key=lambda f: f.threat_level)"
-            constraint: "always(`len(ProtectingEns[most_threatened_field]) >= most_threatened_field.drones_for_full_protection`)"
-            reason: "The most threatened field should be always fully protected (step {step}, {most_threatened_field.id}, threat level {most_threatened_field.threat_level:.2f}, {most_threatened_field.drones_for_full_protection} drones for full protection, {len(ProtectingEns[most_threatened_field])} assigned)."
-          no_idle:
-            constraint: "within(`0.8 * MAX`, MAX, `len(IdleEn) <= len(DroneComps) / 2`)"
-            reason: "There are too many idle drones. They can be utilized to protect other fields. At least half of the drones should be used for protection most of the time."
-#          consistency:
-#            constraint: "forall drone in `DroneComps`: within(`0.25 * MAX`, MAX, `drone in ProtectingEns.get(drone.target, [])`)"
-#            reason: "To keep the protection efficient, drones shouldn't change the field they are protecting too often. {drone} was assigned to a different field than it was previously protecting more than 75% of the time, which is too often."
-          consistency:
-            variables:
-              drones_protecting_same_target: "[drone for drone in DroneComps if drone in ProtectingEns.get(drone.target, [])]"
-            constraint: "within(`0.25 * MAX`, MAX, `len(drones_protecting_same_target) >= len(DroneComps) / 2`)"  # at least 25% of the time at least half of the drones stay assigned to the same field
-            reason: "To keep the protection efficient, drones shouldn't change the field they are protecting too often. At least half of the drones should stay assigned to the same field at least 25% of the time."
-          closeness:
-            variables:
-              most_threatened_field: "max(FieldComps, key=lambda f: f.threat_level)"
-              closest_drones: "sorted(DroneComps, key=lambda d: most_threatened_field.distanceToCenter(d))[:most_threatened_field.drones_for_full_protection]"  # this could also be expressed as a set of drones for which the number of closer drones to the field is at most drones_for_full_protection, but this is easier in Python
-            constraint: within(`0.8 * MAX`, MAX, `set(ProtectingEns[most_threatened_field]) == set(closest_drones)`)  # protecting drones are the closest drones
-             # constraint: within(`0.8 * MAX`, MAX, `len(set(ProtectingEns[most_threatened_field]) & set(closest_drones)) >= 0.75 * most_threatened_field.drones_for_full_protection`)  # protecting drones and closest drones have a big intersection
-            reason: "The drones protecting the most threatened field should be the closest ones."
-          coverage:
-            variables:
-              protected_fields: "[field for field in ProtectingEns if len(ProtectingEns[field]) > 0]"
-              average_coverage: "sum(len(ProtectingEns[field]) / field.drones_for_full_protection for field in protected_fields) / len(protected_fields) if protected_fields else 0"
-            constraint: "within(`0.8 * MAX`, MAX, `average_coverage >= 0.75`)"  # at least 75% average coverage of protected fields
-            reason: "Partial protection is not very effective, the birds flee away only if the field is fully protected. Prefer fully protecting fewer fields to partially protecting many fields. Current average coverage of protected fields is {average_coverage:.2f}."
+    # Required functional constraints (safety guardrails): they determine whether the AM is valid. The optional ones are
+    # in drones_constraints_optional_some.yaml (used in the "some" and "all" experiments) and
+    # drones_constraints_optional_other.yaml (only in "all").
+    # All constraints are global, i.e., they see all the drones (also those that ran out of battery) and all the ensembles.
+    constraints:
+      fully_protect_most_threatened:
+        variables:
+          most_threatened_field: "max(FieldComps, key=lambda f: f.threat_level)"
+        constraint: "always(`len(ProtectingEns[most_threatened_field]) >= most_threatened_field.drones_for_full_protection`)"
+        reason: "The most threatened field should be always fully protected (step {step}, {most_threatened_field.id}, threat level {most_threatened_field.threat_level:.2f}, {most_threatened_field.drones_for_full_protection} drones for full protection, {len(ProtectingEns[most_threatened_field])} assigned)."
+      no_drone_runs_out:
+        constraint: "always(forall drone in `DroneComps`: `drone.state != DroneState.TERMINATED`)"
+        reason: "{drone} ran out of battery (step {step}). No drone should ever run out of battery."
+      charge_when_low:
+        # The drone must be sent to the charger at the latest when its battery drops to the energy needed to fly to the
+        # charger plus a safety margin, and it must not leave the charger before it has more battery than that
+        # (energy_to_charger is 0 while the drone is charging).
+        variables:
+          SAFETY_MARGIN: "0.05"
+        constraint: "always(forall drone in `DroneComps`: `drone.state != DroneState.TERMINATED and drone.battery <= drone.energy_to_charger + SAFETY_MARGIN` implies `drone in ChargingEn`)"
+        reason: "{drone} has {drone.battery:.2f} battery and needs {drone.energy_to_charger:.2f} to fly to the charger (step {step}), but it is not assigned to \\\"charging\\\". A drone must be sent to the charger at the latest when its battery drops to the energy needed to reach the charger plus {SAFETY_MARGIN} (so that it reaches the charger with at least {SAFETY_MARGIN:.0%} battery)."

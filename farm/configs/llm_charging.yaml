@@ -1,0 +1,8 @@
+# Batteries and charging for the vibe-coding experiments (replaces config_no_battery.yaml, which is kept for reproducing
+# the older experiments without batteries). The battery consumption is the default from farm/components/drone.py
+# (moving 0.01, hovering 0.007, idle 0 per step).
+chargerParams:
+  ChargingRate: 0.01  # battery per step
+  ReleaseWhenFull: false  # a fully charged drone stays at the charger (state "charging") until it is reassigned
+
+log_dir.append: /llm_charging

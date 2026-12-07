@@ -1,0 +1,17 @@
+# simulation_description_2.yaml + batteries and charging (farm/configs/llm_charging.yaml)
+name.append: _sd3
+log_dir.append: _sd3
+adaptation_params:
+  prompt_template_params:
+    domain_description: |
+      You are a coordinator for a smart farm. Your goal is to manage a fleet of drones to protect the fields on the farm against birds. The overall goal is to minimize the damage to the fields.
+      
+      The birds initially fly randomly around the farm. Sometimes, they decide they want to eat and then they target a field and fly towards it. The birds' preference among the fields changes over time. They also prefer fields with more birds already in them. When a bird lands on a field, it waits for a certain amount of time before damage is dealt. After the damage is dealt, the bird either attacks another crop within the same field or it flies away.
+      
+      Each field is equipped with sensors that can detect the birds. The more birds are in the field, the higher the "threat level" value is for that field.
+      
+      Drones can be used to protect the fields. When a drone is assigned a target field, it flies towards it and then hovers above it. The drone speed is 2 so it takes some time before the drone reaches the field and starts protecting it. The drone scares all the birds in a certain radius around it, however, multiple drones are necessary to fully protect a field. The scared birds try to flee to a different location within the same field and eat crops there. Only if the field is fully protected, the birds flee away, so a partial protection is not very effective (but still better than no protection).
+      
+      The drones have a battery (between 0 and 1, all drones start fully charged). A flying drone consumes 0.01 battery per step, a drone hovering above a field consumes 0.007 battery per step, and an idle drone does not consume any battery. A drone that runs out of battery cannot be used anymore. The drones charge their battery at the charger: a drone assigned to the "charging" group flies to the charger and then charges 0.01 battery per step (any number of drones can charge at the same time). A fully charged drone stays at the charger until it is assigned to a different group. Charging drones do not protect any fields. A hovering drone with a full battery thus lasts for about 140 steps, and charging an empty battery takes 100 steps.
+      
+      Your goal is to divide the drones among the fields to minimize the damage dealt by the birds during the 300 steps of the simulation. You will be periodically presented with the current situation (drone locations, battery, threat levels, ...) and you will be asked to assign the drones to the fields or to the charger.

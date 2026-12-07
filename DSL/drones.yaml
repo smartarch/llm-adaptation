@@ -40,11 +40,29 @@ adaptation_params:  # this is purely technical
           state:
             name: state
             format: "lambda value: value.value"
-            description: '"idle", "moving_to_field", or "protecting"'
-          target_id:
+            description: '"idle", "moving_to_field", "protecting", "moving_to_charger", or "charging"'
+          target_field:
             name: target field
-            description: name (str) of the target field, None if drone is idle
+            description: id (str) of the target field if the drone is "moving_to_field" or "protecting", None otherwise
             if: "lambda component: component.state in [DroneState.MOVING_TO_FIELD, DroneState.PROTECTING]"
+          target_charger:
+            name: target charger
+            description: id (str) of the charger if the drone is "moving_to_charger" or "charging", None otherwise
+            if: "lambda component: component.state in [DroneState.MOVING_TO_CHARGER, DroneState.CHARGING]"
+          location:
+            name: location
+            description: has `x` and `y` coordinates
+          battery:
+            name: battery
+            format: "{:.2f}"
+            description: "between 0 and 1, the drone runs out of battery at 0"
+          energy_to_charger:
+            name: energy to the charger
+            format: "{:.2f}"
+            description: "battery needed to fly from the current location to the charger, 0 if the drone is charging"
+      Charger:
+        id: id
+        attributes:
           location:
             name: location
             description: has `x` and `y` coordinates
@@ -59,22 +77,32 @@ adaptation_params:  # this is purely technical
         name: 'lambda field: f"protecting {field.id}"'  # name generated from params
         name_str: protecting {field.id}
         description: "Assigned drones fly to the field and protect it."
+      Charging:
+        name: "charging"
+        description: "Assigned drones fly to the charger and charge their battery. A fully charged drone stays at the charger until it is assigned to a different group."
 
-    domain_description: "You are a coordinator for a smart farm. Your goal is to manage a fleet of drones to protect the fields on the farm against birds. The overall goal is to minimize the damage to the fields."
+    domain_description: "You are a coordinator for a smart farm. Your goal is to manage a fleet of drones to protect the fields on the farm against birds. The overall goal is to minimize the damage to the fields. The drones have limited battery and must recharge at the charger."
 
     beyond_control_components:
       fields:
         type: Field
         description: Fields on the farm
         access: environment.fields  # how to access the list of components
+      charger:
+        type: Charger
+        singleton: true
+        description: The charger
+        access: environment.charger
 
     assignments:
       assign_drones:
         components:
           type: Drone
           description: "Drones"
+          if: "lambda component: component.state != DroneState.TERMINATED"  # the drones that ran out of battery are not assigned
         ensembles:
           - Idle
+          - Charging
           - type: Protecting
             foreach: Field
             # if: "lambda field: field.threat_level > 0" # this would remove the ensemble entirely if no field has threat_level > 0, but we don't want that now, because it does not work with constraints
@@ -86,6 +114,10 @@ adaptation_params:  # this is purely technical
     situations:
       seed=1:
         seed: 1
+      seed=2:
+        seed: 2
+      seed=3:
+        seed: 3
       all_protecting:
         # randomly assign all the drones and run a few steps of the simulation to make sure they arrive to the fields
         arrange: "generated_adaptations.tests.farm.arrange"  # Function to arrange the situation before running tests. Gets `simulation` as arguments and `params` (defined below) as keyword arguments, returns `simulation`.
@@ -93,6 +125,7 @@ adaptation_params:  # this is purely technical
           protecting_drones: 8
           arrange_steps: 50
         steps: 1
+        evaluate_efficiency: false  # only for the constraint verification (one step), not in the simulation runs for the efficiency
       some_moving_drones:
         # randomly assign some of the drones and run one step of the simulation to make sure their state changes, but they are still moving to the fields
         arrange: "generated_adaptations.tests.farm.arrange"
@@ -100,6 +133,7 @@ adaptation_params:  # this is purely technical
           protecting_drones: 6
           arrange_steps: 1
         steps: 1
+        evaluate_efficiency: false  # only for the constraint verification (one step), not in the simulation runs for the efficiency
 
     strategy: ""  # optional
     strategy_interface:

@@ -30,7 +30,7 @@ def optional_constraint_files(example, optional: Literal[False, "some", "all"]) 
 
 def simulation_configs(example, required=False, optional: Literal[False, "some", "all"] = False):
     if example == "farm":
-        configs = ["farm/configs/default.yaml", "generated_adaptations/configs/generated.yaml", "farm/configs/config_no_battery.yaml", "DSL/drones.yaml"]
+        configs = ["farm/configs/default.yaml", "generated_adaptations/configs/generated.yaml", "farm/configs/llm_charging.yaml", "DSL/drones.yaml"]
     elif example == "dragon":
         configs = ["dragon/configs/default.yaml", "generated_adaptations/configs/generated.yaml", "DSL/dragon.yaml"]
     else:
@@ -86,7 +86,8 @@ def reset_component_counters(example):
     if example == "farm":
         from farm.components.drone import Drone
         from farm.components.field import Field
-        components = [Drone, Field]
+        from farm.components.charger import Charger
+        components = [Drone, Field, Charger]
     elif example == "dragon":
         from dragon.components.villagers import Villager, Farmer, Warrior
         components = [Villager, Farmer, Warrior]

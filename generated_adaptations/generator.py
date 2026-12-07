@@ -27,7 +27,7 @@ from utils import Logger, read_configs
 load_dotenv(find_dotenv(), override=True)  # take environment variables from .env
 
 
-FARM_GOOD_DAMAGE = 60  # damage threshold for a good adaptation in the farm example
+FARM_GOOD_DAMAGE = 150  # damage threshold for a good adaptation in the farm example
 DRAGON_GOOD_STEPS = 23  # average steps threshold for a good adaptation in the dragon example
 
 
@@ -49,7 +49,7 @@ def parse_arguments(cmdline_args=None):
         "result=simulation result only (winrate/damage)")
     parser.add_argument("--simulation_runs", type=simulation_runs_type, default="situations",
                         help="Runs of the simulation for evaluation: a number of runs (with seeds 1, 2, ...), "
-                             "or \"situations\" for one run in each test situation (the same initial states as in the tests).")
+                             "or \"situations\" for one run in each test situation (the same initial states as in the tests, except those with `evaluate_efficiency: false`).")
     parser.add_argument("--llm", type=str, default="gpt-4.1-mini-2025-04-14", help="LLM to use.")
     if cmdline_args is None:
         return parser.parse_args()
@@ -257,7 +257,7 @@ def run_simulation(folder, code_file, runs: int | Literal["situations"] = 3):
     extra_config = '--extra_config=' + json.dumps(prepare_config(folder, code_file))
 
     if runs == "situations":  # the same initial states as in the tests
-        runs_args = [["--situation", situation.name] for situation in load_situations(read_configs(configs))]
+        runs_args = [["--situation", situation.name] for situation in load_situations(read_configs(configs)) if situation.evaluate_efficiency]
     else:
         runs_args = [["-s", str(seed)] for seed in range(1, runs + 1)]
 
